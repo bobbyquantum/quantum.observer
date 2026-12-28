@@ -239,19 +239,6 @@ h3 {
   color: var(--dusk);
   overflow-wrap: anywhere;
 }
-.prose figure:not(.specimen) {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-inline: 0;
-}
-.prose figure img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: var(--radius-m);
-  border: 1px solid var(--haze);
-}
 .prose figcaption {
   font-family: var(--font-mono);
   font-size: 12px;
