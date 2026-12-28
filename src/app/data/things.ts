@@ -11,8 +11,36 @@ export interface RepoStats {
 
 export const stats = github.repos as Record<string, RepoStats>;
 
-/** The main thing, shown in the feature panel. */
-export const feature = {
+export interface Feature {
+  name: string;
+  repo: string;
+  label: string;
+  description: string;
+  aside: string;
+  source: string;
+  live: { href: string; label: string };
+  image: { src: string; width: number; height: number; alt: string; caption: string };
+}
+
+export const innards: Feature = {
+  name: 'innards',
+  repo: 'innards',
+  label: 'New · Rust · browser and Mac',
+  description: 'Music studio with guts. You can open it all the way down.',
+  aside:
+    'A song is made of tracks, a track of devices, a device of wired parts, and a part of more wired parts, until you reach a single multiplication or a single transistor.',
+  source: 'https://github.com/bobbyquantum/innards',
+  live: { href: 'https://innards.quantum.observer', label: 'Open it in your browser' },
+  image: {
+    src: '/images/innards-wiring.webp',
+    width: 1600,
+    height: 1000,
+    alt: 'The wiring of a bass in innards: boxes named three saws, filter, mouth and grit, joined by glowing pink cables',
+    caption: 'The inside of a drum and bass sound',
+  },
+};
+
+export const inkweld: Feature = {
   name: 'Inkweld',
   repo: 'inkweld',
   label: 'Mostly working on · TypeScript · active',
@@ -23,10 +51,15 @@ export const feature = {
   live: { href: 'https://inkweld.app', label: 'Try it at inkweld.app' },
   image: {
     src: '/images/inkweld-editor.webp',
+    width: 1280,
+    height: 720,
     alt: 'Inkweld’s editor: a project tree on the left, and a chapter in the middle with character and place names highlighted as links',
     caption: 'The editor, with a project tree and linked characters and places',
   },
 };
+
+/** The panels at the top of the home page. The first one is the main callout. */
+export const features: Feature[] = [innards, inkweld];
 
 export interface Thing {
   name: string;
@@ -70,15 +103,24 @@ export const things: Thing[] = [
   },
 ];
 
-/** Everything, for the Things page: the main project first. */
+/** Everything, for the Things page: the featured things first. */
 export const allThings: Thing[] = [
   {
-    name: feature.name,
+    name: innards.name,
+    status: 'new · music studio',
+    fresh: true,
+    description: innards.description,
+    href: innards.live.href,
+    repo: innards.repo,
+    note: 'latest commit',
+  },
+  {
+    name: inkweld.name,
     status: 'active · main project',
     fresh: true,
-    description: feature.description,
-    href: feature.live.href,
-    repo: feature.repo,
+    description: inkweld.description,
+    href: inkweld.live.href,
+    repo: inkweld.repo,
     note: 'latest commit',
   },
   ...things,
