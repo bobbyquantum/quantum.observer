@@ -4,7 +4,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
 const OWNER = 'bobbyquantum';
-const REPOS = ['inkweld', 'pomegranate', 'fracticons', 'fonts.quantum.observer'];
+const REPOS = ['innards', 'inkweld', 'pomegranate', 'fracticons', 'fonts.quantum.observer'];
 const OUT = new URL('../src/app/data/github.json', import.meta.url);
 
 const headers = {

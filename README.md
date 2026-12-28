@@ -28,7 +28,7 @@ Updates live in `src/updates` rather than `src/content` because Analog turns eve
 
 ## The things on the home page
 
-`src/app/data/things.ts` holds the featured project and the other things, with their descriptions and statuses. Commit counts, merged pull requests and latest releases come from GitHub: `scripts/fetch-github.mjs` writes them to `src/app/data/github.json` before each build. If GitHub can't be reached, the saved file is used.
+`src/app/data/things.ts` holds the featured projects and the other things, with their descriptions and statuses. The first of `features` is the main callout. Commit counts, merged pull requests and latest releases come from GitHub: `scripts/fetch-github.mjs` writes them to `src/app/data/github.json` before each build. If GitHub can't be reached, the saved file is used.
 
 ## Building
 

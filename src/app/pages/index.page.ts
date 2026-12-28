@@ -1,10 +1,9 @@
 import { Component } from '@angular/core';
-import { DatePipe, DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { RouteMeta } from '@analogjs/router';
-import { feature, stats, things } from '../data/things';
+import { features, things } from '../data/things';
 import { updates } from '../data/updates';
-import { CommitBars } from '../components/commit-bars';
+import { FeaturePanel } from '../components/feature-panel';
 import { ThingCard } from '../components/thing-card';
 import { UpdateList } from '../components/update-list';
 
@@ -14,44 +13,18 @@ export const routeMeta = {
 
 @Component({
   selector: 'qo-home',
-  imports: [RouterLink, DatePipe, DecimalPipe, CommitBars, ThingCard, UpdateList],
+  imports: [RouterLink, FeaturePanel, ThingCard, UpdateList],
   template: `
     <section class="wrap intro">
-      <p>I’m Bobby Quantum, and I make things for fun.</p>
+      <h1>I’m Bobby Quantum, and I make things for fun.</h1>
     </section>
 
     <section class="wrap">
-      <article class="feature">
-        <div class="feature__top">
-          <div class="feature__text">
-            <div class="label">{{ feature.label }}</div>
-            <h1>{{ feature.name }}</h1>
-            <p>{{ feature.description }}</p>
-            <p class="aside">{{ feature.aside }}</p>
-            <div class="actions">
-              <a class="btn btn--primary" [href]="feature.source">Source on GitHub</a>
-              <a class="btn btn--secondary" [href]="feature.live.href">{{ feature.live.label }}</a>
-            </div>
-            <dl class="stats">
-              <div><dt class="label">Commits, last year</dt><dd>{{ ink.commitsYear | number }}</dd></div>
-              @if (ink.prsMergedYear) {
-                <div><dt class="label">Pull requests merged</dt><dd>{{ ink.prsMergedYear | number }}</dd></div>
-              }
-              @if (ink.lastCommit) {
-                <div><dt class="label">Last change</dt><dd>{{ ink.lastCommit | date: 'd MMM' : 'UTC' }}</dd></div>
-              }
-            </dl>
-          </div>
-          <figure class="feature__shot">
-            <img [src]="feature.image.src" [alt]="feature.image.alt" width="1280" height="720" />
-            <figcaption>{{ feature.image.caption }}</figcaption>
-          </figure>
-        </div>
-        <div class="feature__activity">
-          <div class="label activity__head"><span>Commits per week</span><span>The last 52 weeks</span></div>
-          <qo-commit-bars [weeks]="ink.weeks" [weekStart]="ink.weekStart" [height]="72" [gap]="3" [months]="true" />
-        </div>
-      </article>
+      <div class="features">
+        @for (feature of features; track feature.name) {
+          <qo-feature-panel [feature]="feature" />
+        }
+      </div>
     </section>
 
     <section class="wrap columns">
@@ -75,7 +48,7 @@ export const routeMeta = {
   `,
   styles: `
     .intro { padding-top: var(--space-5); padding-bottom: 32px; }
-    .intro p {
+    .intro h1 {
       margin: 0;
       max-width: 30ch;
       font-family: var(--font-display);
@@ -83,35 +56,7 @@ export const routeMeta = {
       line-height: 1.3;
     }
 
-    .feature {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-5);
-      padding: clamp(24px, 4vw, 48px);
-      border-radius: var(--radius-l);
-      background: var(--night-raised);
-    }
-    .feature__top { display: flex; flex-wrap: wrap; gap: 32px 56px; }
-    .feature__text { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
-    h1 { font-size: clamp(60px, 8vw, 104px); line-height: 0.95; }
-    .feature__text p { margin: 0; font-size: 18px; line-height: 29px; max-width: 44ch; }
-    .feature__text p.aside { color: var(--dusk); }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
-    .stats { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); margin: 8px 0 0; }
-    .stats dt { letter-spacing: 0.08em; }
-    .stats dd { margin: 4px 0 0; font-family: var(--font-display); font-size: 34px; line-height: 40px; }
-    .feature__shot { flex: 1.2 1 420px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
-    .feature__shot img {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      border-radius: var(--radius-m);
-      border: 1px solid var(--haze);
-    }
-    .feature__shot figcaption { font-family: var(--font-mono); font-size: 12px; color: var(--dusk); }
-    .activity__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 10px; letter-spacing: 0.08em; }
+    .features { display: flex; flex-direction: column; gap: var(--space-4); }
 
     .columns {
       display: flex;
@@ -129,8 +74,7 @@ export const routeMeta = {
   `,
 })
 export default class Home {
-  readonly feature = feature;
-  readonly ink = stats[feature.repo];
+  readonly features = features;
   readonly things = things;
   readonly updates = updates;
 }
